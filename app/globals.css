@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Manrope:wght@400;500;700&family=Syne:wght@500;700&display=swap");
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 45, 170, 0.26) 0, transparent 34%),
+    radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.08) 0, transparent 26%),
+    radial-gradient(circle at 50% 120%, rgba(255, 0, 127, 0.12) 0, transparent 46%),
+    linear-gradient(155deg, #050308 0%, #120614 52%, #170916 100%);
+  color: #f6edf5;
+  font-family: "Manrope", "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+.nyx-shell {
+  min-height: 100vh;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: 6rem;
+}
+
+.nyx-grid-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 0, 127, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 127, 0.1) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 28%, transparent 82%);
+  opacity: 0.24;
+  animation: driftGrid 18s ease-in-out infinite;
+}
+
+.nyx-goddess-aura {
+  position: fixed;
+  right: 3%;
+  top: 8%;
+  width: min(26vw, 320px);
+  height: min(56vh, 520px);
+  pointer-events: none;
+  border-radius: 48% 52% 46% 54%;
+  background:
+    radial-gradient(circle at 35% 20%, rgba(255, 240, 250, 0.22) 0, transparent 36%),
+    radial-gradient(circle at 40% 48%, rgba(255, 45, 170, 0.28) 0, transparent 56%),
+    radial-gradient(circle at 58% 74%, rgba(255, 0, 127, 0.2) 0, transparent 52%);
+  filter: blur(10px);
+  opacity: 0.45;
+}
+
+.nyx-card {
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(34, 16, 37, 0.82) 0%, rgba(23, 10, 25, 0.9) 100%);
+  border: 1px solid rgba(255, 45, 170, 0.32);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+}
+
+.nyx-input {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 45, 170, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8edf5;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+}
+
+.nyx-input::placeholder {
+  color: rgba(245, 217, 236, 0.74);
+}
+
+.nyx-input:focus {
+  border-color: rgba(255, 0, 127, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 0, 127, 0.18);
+}
+
+.nyx-panel {
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.nyx-title {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-family: "Syne", "Manrope", "Avenir Next", sans-serif;
+}
+
+.nyx-wordmark {
+  font-family: "Cinzel Decorative", "Didot", "Bodoni MT", "Times New Roman", serif;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: linear-gradient(100deg, #ffe8f5 0%, #ff78c5 45%, #fff6fb 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow:
+    0 0 12px rgba(255, 45, 170, 0.45),
+    0 0 42px rgba(255, 0, 127, 0.3);
+}
+
+.nyx-interactive {
+  transition:
+    transform 200ms ease-out,
+    filter 200ms ease-out,
+    box-shadow 220ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.nyx-interactive:hover {
+  transform: scale(1.03);
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 30px rgba(255, 0, 127, 0.5),
+    0 0 54px rgba(255, 45, 170, 0.28);
+}
+
+.nyx-interactive:active {
+  transform: scale(0.97);
+}
+
+.nyx-neon-btn {
+  background: linear-gradient(140deg, #ff007f 0%, #ff2daa 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 0 24px rgba(255, 0, 127, 0.55),
+    0 0 52px rgba(255, 45, 170, 0.28);
+}
+
+.nyx-neon-btn-hot {
+  background: linear-gradient(135deg, #ff007f 0%, #ff4db8 42%, #fff1f8 130%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 0 24px rgba(255, 0, 127, 0.7),
+    0 0 58px rgba(255, 45, 170, 0.32);
+}
+
+.nyx-feed-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.995);
+  animation: cardEnter 450ms ease-out forwards;
+}
+
+.nyx-video-active {
+  transform: scale(1.015);
+  transition: transform 450ms ease-out, filter 260ms ease-out;
+  filter: saturate(1.02);
+}
+
+.nyx-video-idle {
+  transform: scale(1);
+  transition: transform 450ms ease-out, filter 260ms ease-out;
+  filter: saturate(0.94);
+}
+
+.nyx-message-enter {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: messageEnter 280ms ease-out forwards;
+}
+
+.nyx-chip {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6edf5;
+  padding: 0.36rem 0.78rem;
+  font-size: 0.76rem;
+}
+
+.nyx-chip-active {
+  border-color: rgba(255, 0, 127, 0.66);
+  background: linear-gradient(140deg, #ff007f 0%, #ff2daa 100%);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.45);
+}
+
+.text-ink {
+  color: #f8edf5 !important;
+}
+
+.text-muted {
+  color: #d5bfd1 !important;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes messageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes driftGrid {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -14px);
+  }
+}
+
+@media (max-width: 740px) {
+  .nyx-shell {
+    padding: 0.8rem;
+    padding-bottom: 7.5rem;
+  }
+
+  .nyx-goddess-aura {
+    right: -12%;
+    top: 18%;
+    width: 56vw;
+    opacity: 0.3;
+  }
+}
